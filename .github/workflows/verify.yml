@@ -18,4 +18,8 @@ jobs:
       - run: node tools/check.mjs dist/ci-demo
       - run: npm install --no-save --package-lock=false playwright@1.62.1
       - run: npx playwright install --with-deps chromium
-      - run: node tests/browser.mjs dist/ci-demo
+      - name: Chromium — save, reopen and reload offline
+        run: |
+          npx playwright --version
+          node tests/browser.mjs dist/ci-demo
+          echo '### Chromium ✅ 保存・再読み込み・オフライン再起動を確認' >> "$GITHUB_STEP_SUMMARY"
