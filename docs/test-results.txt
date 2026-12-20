@@ -1,0 +1,99 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> diveiigame-core@0.1.0 test
+> node --test tests/*.test.js
+
+✔ candidate builds, checks, source unchanged (362.057158ms)
+✔ tampered asset rejected (207.336051ms)
+✔ unsafe asset path and incorrect pin rejected (1.401014ms)
+✔ same version changed files rejected against previous candidate (372.374505ms)
+✔ each app has independent core pin and game identity (420.742524ms)
+✔ save requires load; fresh save, readback, restart (2.760137ms)
+✔ game key isolation (0.45473ms)
+✔ invalid JSON payload does not overwrite (0.329105ms)
+✔ corrupt primary fails closed, raw can be exported (0.3328ms)
+✔ future or older schema blocked, not overwritten (0.423715ms)
+✔ future valid schema cannot be restored over (0.357046ms)
+✔ wrong game import and missing confirmation rejected (0.286472ms)
+✔ backup rotation and explicit restore preserve pre-restore copy (0.485796ms)
+✔ primary write quota failure preserves main (0.422863ms)
+✔ critical save blocks update on backup failure (0.487829ms)
+✔ ordinary save reports backup warning (0.25138ms)
+✔ legacy migrate explicitly retains original and detects subsequent old writer (0.323497ms)
+✔ failed migration stays in recovery state (0.25795ms)
+✔ stale writer is rejected (0.200526ms)
+✔ missing primary with remaining backup blocks fresh overwrite (0.216289ms)
+✔ SW install verifies assets, offline navigation loads pinned cache, activation removes only own old cache (24.308284ms)
+✔ SW hash mismatch rejects candidate without touching old cache (5.693358ms)
+✔ SW isolation: unrelated paths, unknown file, POST and cross-origin passed through (2.969635ms)
+✔ SW version endpoint is network-only even with old cached value (3.588016ms)
+✔ SW missing cached asset fails closed instead of taking stale global copy or network (4.036722ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1546.545407
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> diveiigame-core@0.1.0 demo
+> node tools/build.mjs template dist/demo
+
+core-demo 0.1.0 0.1.0 ae291bd9e8f5af108e74b0824c85d2e8a0653c0b9c706da136c7f21409eae8c4
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> diveiigame-core@0.1.0 check
+> node tools/check.mjs dist/demo
+
+PASS { gameId: 'core-demo', version: '0.1.0', assets: 9 }
+[
+  {
+    id: 'core-demo',
+    status: 'PASS',
+    appVersion: '0.1.0',
+    coreVersion: '0.1.0'
+  },
+  {
+    id: 'core-demo-2',
+    status: 'PASS',
+    appVersion: '0.2.0',
+    coreVersion: '0.1.0'
+  }
+]
+[
+  {
+    "id": "core-demo",
+    "status": "PASS",
+    "appVersion": "0.1.0",
+    "coreVersion": "0.1.0"
+  },
+  {
+    "id": "core-demo-2",
+    "status": "PASS",
+    "appVersion": "0.2.0",
+    "coreVersion": "0.1.0"
+  }
+]
+\nReal Chromium test (attempted; not counted as PASS):
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+browserType.launch: Executable doesn't exist at /home/agent/.cache/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell
+╔════════════════════════════════════════════════════════════╗
+║ Looks like Playwright was just installed or updated.       ║
+║ Please run the following command to download new browsers: ║
+║                                                            ║
+║     npx playwright install                                 ║
+║                                                            ║
+║ <3 Playwright Team                                         ║
+╚════════════════════════════════════════════════════════════╝
+    at /workspace/scratch/1b379e0fe875/core-v0.1.0/tests/browser.mjs:15:25 {
+  log: [],
+  name: 'Error'
+}
+
+Node.js v24.24.0
+Browser exit status: 1

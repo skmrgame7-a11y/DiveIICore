@@ -1,0 +1,19 @@
+{
+  "gameId": "core-demo",
+  "appVersion": "0.1.0",
+  "coreVersion": "0.1.0",
+  "schemaVersion": 1,
+  "workerGeneratorHash": "6879dd8c0aa3b0271b040a8cfbd84f686a71da999fec7ea65d7b319f84688e8a",
+  "hashes": {
+    "assets/icon-192.png": "52b5514b3ccc50368aa5d04e606fae8b759ffbf7fb604b46914ea77af797556e",
+    "assets/icon-512.png": "e25a50d2d1e95f7100e55e8e53cef4228f9d167b381493ed81fa955c93ac26d1",
+    "common/release.js": "c7b9e69eb2c904f38d8892f3347f77669f4672cf5d03b62e05de2e8b0fa01354",
+    "common/save.js": "4a41c6242d9c2a6d5edb66e19f21354e7d37cb30d36cf5ab8d44e0ccc845ac7d",
+    "common/update.js": "4ddb9d69bba6d433362bf4b9a3ae984b2060e9a741ed2500c3e7674e9b9b1fe1",
+    "game.js": "beed0c78107ae68ce326a503f4eab3dae01627bd70970ae4458a6e18bf68dd7f",
+    "index.html": "131673b82c946574b9aa3420a2f8a1d324e934ea5951e0c0d84f4596d783a51a",
+    "manifest.webmanifest": "adc0ae6e5ac7cabbc54524e7b2483330dd0cd833b1f0c610f36ac8d424f362af",
+    "styles.css": "9ed552911aa608334610826c579f662e74f75fed11a471f1f4cc58ec389da2cc"
+  },
+  "buildHash": "ae291bd9e8f5af108e74b0824c85d2e8a0653c0b9c706da136c7f21409eae8c4"
+}
