@@ -1,4 +1,4 @@
-// DiveII Game Core 0.1.0 — explicit, game-local storage; no automatic destructive recovery.
+// DiveⅡCore 0.2.0
 const FORMAT = "diveiigame.save";
 const ID = /^[a-z0-9][a-z0-9-]{0,62}$/;
 const VERSION = /^\d+\.\d+\.\d+$/;
@@ -26,6 +26,7 @@ export function createSaveStore({gameId, appVersion, schemaVersion=1, validate,
       const v=JSON.parse(raw);
       if(!v || v.format!==FORMAT) return fail("BAD_FORMAT");
       if(v.gameId!==gameId) return fail("WRONG_GAME");
+      if(("slot" in v||"versionId" in v||"parentVersionId" in v)&&!identityOK(v,"main"))return fail("BAD_IDENTITY");
       if(!Number.isSafeInteger(v.schemaVersion) || v.schemaVersion<1) return fail("BAD_SCHEMA");
       if(v.schemaVersion!==schemaVersion) return fail(v.schemaVersion>schemaVersion?"FUTURE_SCHEMA":"OLD_SCHEMA");
       if(typeof v.appVersion!=="string" || !VERSION.test(v.appVersion) ||
@@ -39,7 +40,7 @@ export function createSaveStore({gameId, appVersion, schemaVersion=1, validate,
     try{
       // Reject non-JSON values rather than silently converting numbers to null or dropping fields.
       const raw=JSON.stringify({format:FORMAT,gameId,schemaVersion,appVersion,
-        revision,savedAt:new Date(now()).toISOString(),payload},(k,v)=>{
+        ...stamp(decode(baseline).record),revision,savedAt:new Date(now()).toISOString(),payload},(k,v)=>{
           if(v===undefined || typeof v==="function" || typeof v==="symbol" ||
              (typeof v==="number"&&!Number.isFinite(v))) throw new Error("Invalid JSON value");
           return v;
@@ -182,4 +183,20 @@ export function createSaveStore({gameId, appVersion, schemaVersion=1, validate,
   }
   return {load,save,listBackups,manualBackup,exportSave,previewImport,importSave:replaceWith,
     restore,exportRecovery,clearRecoveryCopy,migrateLegacy,keys:Object.freeze(keys)};
+}
+// DiveⅡCore 0.2.0. Revision identity is independent of device clocks.
+export function stamp(previous, slot='main') {
+  return {slot,versionId:crypto.randomUUID(),parentVersionId:previous?.versionId??null}
+}
+export function identityOK(r,slot) {
+  const id=x=>typeof x==='string'&&/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(x)
+  return r.slot===slot && id(r.versionId) && (r.parentVersionId===null||id(r.parentVersionId)) && r.parentVersionId!==r.versionId
+}
+// Compare validated snapshots only. Unknown ancestry must never discard either branch.
+export function compareVersions(a,b){
+  if(!a||!b||!identityOK(a,a.slot)||!identityOK(b,a.slot)||a.gameId!==b.gameId||a.schemaVersion!==b.schemaVersion)throw Error('incompatible')
+  if(a.versionId===b.versionId&&JSON.stringify(a)===JSON.stringify(b))return {status:'duplicate',keep:[a]}
+  if(a.parentVersionId===b.versionId&&a.revision===b.revision+1)return {status:'stale',keep:[a]}
+  if(b.parentVersionId===a.versionId&&b.revision===a.revision+1)return {status:'next',keep:[b]}
+  return {status:'conflict',keep:[a,b]}
 }

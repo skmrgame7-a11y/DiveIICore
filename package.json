@@ -1,1 +1,1 @@
-{"name":"diveiigame-core","version":"0.1.0","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.js","demo":"node tools/build.mjs template dist/generated-demo","check":"node tools/check.mjs dist/demo"}}
+{"name":"diveii-core","version":"0.2.0","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.js","demo":"node tools/build.mjs template dist/generated-demo","check":"node tools/check.mjs dist/demo"}}

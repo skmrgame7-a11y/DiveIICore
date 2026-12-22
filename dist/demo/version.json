@@ -1,8 +1,8 @@
 {
   "gameId": "core-demo",
-  "appVersion": "0.1.0",
-  "coreVersion": "0.1.0",
+  "appVersion": "0.2.0",
+  "coreVersion": "0.2.0",
   "schemaVersion": 1,
-  "version": "0.1.0",
-  "buildHash": "ae291bd9e8f5af108e74b0824c85d2e8a0653c0b9c706da136c7f21409eae8c4"
+  "version": "0.2.0",
+  "buildHash": "f18c85d99b9ef5266a756bd5e0e3f8d65151cc2e12f27aee492c875d7b963764"
 }
